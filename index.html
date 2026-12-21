@@ -267,6 +267,14 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(110,180,63,.55);o
 .site-foot .tel{color:#fff;font-weight:700}
 .foot-base{width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:8px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font-size:.84rem;color:#8FB0A6}
 
+/* privacy notice: same leaf-cut corners as the photo tiles */
+.consent{position:fixed;z-index:55;right:20px;bottom:20px;width:min(390px,calc(100vw - 24px));padding:20px 22px;background:var(--paper);border:1px solid var(--rule);border-radius:28px 6px 28px 6px;box-shadow:0 1px 2px rgba(0,57,64,.12),0 24px 48px -16px rgba(0,57,64,.5);animation:panelIn .45s .3s ease backwards}
+.consent[hidden]{display:none}
+.consent:focus{outline:0}
+.consent p{margin:0 0 14px;font-size:.96rem;line-height:1.5}
+.consent a{white-space:nowrap;font-weight:620}
+.consent .btn{width:100%;min-height:44px}
+
 /* mobile action bar */
 .mbar{display:none}
 
@@ -325,6 +333,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(110,180,63,.55);o
   .lb-prev{left:6px}.lb-next{right:6px}.lb-close{right:6px;top:-54px}
   .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(248,249,245,.96);border-top:1px solid var(--rule);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
   .mbar .btn{padding:.85em .6em;font-size:.98rem}
+  .consent{right:12px;bottom:calc(80px + env(safe-area-inset-bottom));padding:16px 18px}
 }
 @media (max-width:460px){
   .proof ul{grid-template-columns:1fr}
@@ -695,6 +704,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(110,180,63,.55);o
         <div class="form-foot">
           <button class="btn btn-teal" type="submit">Send request</button>
           <small>Prefer the phone? <a href="tel:+18594443302">859-444-3302</a></small>
+          <small>We use your details to reply about your project. See our <a href="privacy/">privacy policy</a>.</small>
         </div>
         <p class="form-status" id="formStatus" role="status" hidden></p>
       </form>
@@ -708,7 +718,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(110,180,63,.55);o
     <p class="foot-tag">Design, build, maintain. Family-owned landscaping in Northern Kentucky, fully bonded and insured.</p>
     <nav class="foot-links" aria-label="Footer"><a href="#services">Services</a><a href="#process">How we work</a><a href="#work">Projects</a><a href="#about">About</a><a href="#faq">Questions</a></nav>
     <p class="foot-contact"><a class="tel" href="tel:+18594443302">859-444-3302</a><a href="#contact">Request an estimate</a><span>Northern Kentucky, Cincinnati and Southern Indiana</span></p>
-    <div class="foot-base"><span>&copy; 2026 Green Thumb Landscaping</span><span>Concept preview by Kenton Global Group</span></div>
+    <div class="foot-base"><span>&copy; 2026 Green Thumb Landscaping</span><span>Concept preview by Kenton Global Group</span><a href="privacy/">Privacy policy</a></div>
   </div>
 </footer>
 
@@ -717,12 +727,31 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(110,180,63,.55);o
   <a class="btn btn-teal" href="#contact">Get an estimate</a>
 </div>
 
+<section class="consent" id="consent" aria-label="Privacy notice" hidden>
+  <p>This site sets no tracking cookies. Our <a href="privacy/">privacy policy</a> covers what happens to the details you share with us.</p>
+  <button class="btn btn-teal" type="button" id="consentOk">Accept</button>
+</section>
+
 <dialog class="lb" id="lb" aria-label="Photo viewer">
   <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
   <button class="lb-btn lb-close" type="button" id="lbClose" aria-label="Close photo"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <button class="lb-btn lb-prev" type="button" id="lbPrev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button class="lb-btn lb-next" type="button" id="lbNext" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 </dialog>
+
+<script>
+/* Privacy notice for first-time visitors. This site has no analytics, ads or embeds, so there is nothing to decline.
+   If any are added later, load them only after an Accept and add a Decline button here. */
+(function(){
+  var KEY='green-thumb-privacy', YEAR=365*24*60*60*1000, box=document.getElementById('consent');
+  function read(){
+    try{ var c=JSON.parse(localStorage.getItem(KEY)); return c&&Date.now()-c.at<YEAR?c.choice:null }catch(e){ return null }
+  }
+  function save(choice){ try{ localStorage.setItem(KEY,JSON.stringify({choice:choice,at:Date.now()})) }catch(e){} }
+  box.hidden=!!read();
+  document.getElementById('consentOk').addEventListener('click',function(){ save('accepted'); box.hidden=true; });
+})();
+</script>
 
 <script>
 (function(){
